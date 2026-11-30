@@ -63,13 +63,71 @@ button.ghost,.btn.ghost{background:transparent;color:var(--soft);border:2px soli
 .mc.up{background:var(--card);border:2px solid var(--line)}
 .mc.fd{border-color:var(--acc2)}
 .g5{grid-template-columns:repeat(5,1fr)}.g5 .nt{height:56px;font-size:1.15rem}
-.sdk{display:grid;grid-template-columns:repeat(9,1fr);gap:2px;max-width:360px;margin:0 auto}
+/* Sudoku board */
+.sdk {
+  display: grid;
+  grid-template-columns: repeat(9, minmax(0, 1fr));
+  gap: 2px;
+  width: 100%;
+  max-width: 360px;
+  margin: 0 auto;
+}
+
+/* Sudoku cells */
+.sc {
+  width: 100%;
+  min-width: 0;
+  aspect-ratio: 1 / 1;
+  height: auto;
+  padding: 0;
+  font-size: clamp(0.75rem, 3.5vw, 1.15rem);
+  background: var(--bg);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+
+/* Number input keypad */
+.pad {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+  width: 100%;
+  max-width: 360px;
+  margin: 24px auto 0;
+}
+
+/* Number buttons */
+.pb {
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  padding: 8px 0;
+  font-size: 1.1rem;
+  border-radius: 8px;
+}
+
+/* Extra spacing on small screens */
+@media (max-width: 400px) {
+  .card {
+    padding: 14px 10px;
+  }
+
+  .sdk {
+    gap: 1px;
+  }
+
+  .pad {
+    gap: 6px;
+    margin-top: 20px;
+  }
+}
 .sc{aspect-ratio:1;font-size:1.15rem;padding:0;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:6px}
 .sc.fx{background:var(--line);font-weight:700}
 .sc.sel{outline:3px solid var(--acc);outline-offset:-2px}
 .sc.err{background:#e5706a;color:#fff}
 .sc.rb{margin-right:5px}.sc.bb{margin-bottom:5px}
-.pad{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;max-width:360px;margin:16px auto 0}
+
 .pb{padding:10px 0;font-size:1.2rem}
 .clues{padding-left:22px}.clues li{margin:6px 0}
 .dg{width:64px;font-size:1.6rem;padding:10px}
