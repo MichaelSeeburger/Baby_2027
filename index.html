@@ -526,4 +526,23 @@ var st=load();st.done=true;save(st);wort();confetti()
 }else{
 document.getElementById("msg").textContent="Das ist es noch nicht. Versuch es noch einmal!";
 var a=document.getElementById("ans");a.classList.add("shake");
-TM(function
+TM(function(){
+pool.forEach(function(t){t.u=false});ans=[];paint()
+},700)
+}
+}
+paint();
+}
+function route(){
+clearT();document.onkeydown=null;
+var h=location.hash.replace("#","");
+window.scrollTo(0,0);
+if(/^p[1-5]$/.test(h))puzzle(+h[1]);
+else if(h==="wort")wort();
+else home()
+}
+window.addEventListener("hashchange",route);
+route();
+</script>
+</body>
+</html>
