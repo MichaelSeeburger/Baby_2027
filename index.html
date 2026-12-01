@@ -63,72 +63,16 @@ button.ghost,.btn.ghost{background:transparent;color:var(--soft);border:2px soli
 .mc.up{background:var(--card);border:2px solid var(--line)}
 .mc.fd{border-color:var(--acc2)}
 .g5{grid-template-columns:repeat(5,1fr)}.g5 .nt{height:56px;font-size:1.15rem}
-/* Sudoku board */
-.sdk {
-  display: grid;
-  grid-template-columns: repeat(9, minmax(0, 1fr));
-  gap: 2px;
-  width: 100%;
-  max-width: 360px;
-  margin: 0 auto;
-}
-
-/* Sudoku cells */
-.sc {
-  width: 100%;
-  min-width: 0;
-  aspect-ratio: 1 / 1;
-  height: auto;
-  padding: 0;
-  font-size: clamp(0.75rem, 3.5vw, 1.15rem);
-  background: var(--bg);
-  color: var(--ink);
-  border: 1px solid var(--line);
-  border-radius: 4px;
-}
-
-/* Number input keypad */
-.pad {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 8px;
-  width: 100%;
-  max-width: 360px;
-  margin: 24px auto 0;
-}
-
-/* Number buttons */
-.pb {
-  width: 100%;
-  min-width: 0;
-  min-height: 48px;
-  padding: 8px 0;
-  font-size: 1.1rem;
-  border-radius: 8px;
-}
-
-/* Extra spacing on small screens */
-@media (max-width: 400px) {
-  .card {
-    padding: 14px 10px;
-  }
-
-  .sdk {
-    gap: 1px;
-  }
-
-  .pad {
-    gap: 6px;
-    margin-top: 20px;
-  }
-}
-.sc{aspect-ratio:1;font-size:1.15rem;padding:0;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:6px}
+.sdk{display:grid;gap:2px;justify-content:center;margin:0 auto}
+.sc{font-size:1.15rem;padding:0;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:6px;overflow:hidden;display:block}
 .sc.fx{background:var(--line);font-weight:700}
 .sc.sel{outline:3px solid var(--acc);outline-offset:-2px}
 .sc.err{background:#e5706a;color:#fff}
 .sc.rb{margin-right:5px}.sc.bb{margin-bottom:5px}
-
-.pb{padding:10px 0;font-size:1.2rem}
+.mn{display:grid;grid-template-columns:repeat(3,1fr);width:100%;height:100%;font-size:.5rem;line-height:1.15;padding:1px}
+.mn i{font-style:normal;color:var(--soft)}
+.pad{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;max-width:360px;margin:18px auto 0;position:static}
+.pb{padding:12px 0;font-size:1.2rem}
 .clues{padding-left:22px}.clues li{margin:6px 0}
 .dg{width:64px;font-size:1.6rem;padding:10px}
 .tile.empty{background:transparent;border:2px dashed var(--line)}
@@ -151,7 +95,7 @@ function TM(f,ms){var i=setTimeout(f,ms);timers.push(i);return i}
 function clearT(){timers.forEach(function(i){clearTimeout(i);clearInterval(i)});timers=[]}
 var G={};
 G[1]=function(box,win,msg){
-  var N=7,C=50,K=9,S=N*C+K,seed=11,x,y,R=[],D=[],V=[];
+  var N=5,C=62,K=6,S=N*C+K,seed=11,x,y,R=[],D=[],V=[];
   function rnd(){seed=seed*16807%2147483647;return seed/2147483647}
   for(x=0;x<N;x++){R[x]=[];D[x]=[];V[x]=[];for(y=0;y<N;y++){R[x][y]=1;D[x][y]=1;V[x][y]=0}}
   var st=[[0,0]];V[0][0]=1;
@@ -177,21 +121,21 @@ G[1]=function(box,win,msg){
   function draw(){
     g.clearRect(0,0,S,S);g.save();g.translate(K/2,K/2);
     g.fillStyle=ink;W.forEach(function(w){g.fillRect(w[0],w[1],w[2],w[3])});
-    g.fillStyle=acc;g.beginPath();g.arc(C/2,C/2,13,0,7);g.fill();
-    g.fillStyle=ac1;g.beginPath();g.arc(ex,ex,13,0,7);g.fill();
+    g.fillStyle=acc;g.beginPath();g.arc(C/2,C/2,17,0,7);g.fill();
+    g.fillStyle=ac1;g.beginPath();g.arc(ex,ex,17,0,7);g.fill();
     g.fillStyle="#fff";g.font="bold 12px sans-serif";g.textAlign="center";g.fillText("Start",C/2,C/2+4);g.fillText("Ziel",ex,ex+4);
     if(tr.length){g.strokeStyle=ac1;g.lineWidth=3;g.lineCap="round";g.beginPath();g.moveTo(tr[0][0],tr[0][1]);tr.forEach(function(p){g.lineTo(p[0],p[1])});g.stroke();g.fillStyle=ac1;g.beginPath();g.arc(tr[tr.length-1][0],tr[tr.length-1][1],5,0,7);g.fill()}
     g.restore();
   }
   function pt(e){var r=cv.getBoundingClientRect();return[(e.clientX-r.left)*S/r.width-K/2,(e.clientY-r.top)*S/r.height-K/2]}
-  function hit(p){return W.some(function(w){var cx=Math.max(w[0],Math.min(p[0],w[0]+w[2])),cy=Math.max(w[1],Math.min(p[1],w[1]+w[3]));return (p[0]-cx)*(p[0]-cx)+(p[1]-cy)*(p[1]-cy)<25})}
+  function hit(p){return W.some(function(w){var cx=Math.max(w[0],Math.min(p[0],w[0]+w[2])),cy=Math.max(w[1],Math.min(p[1],w[1]+w[3]));return (p[0]-cx)*(p[0]-cx)+(p[1]-cy)*(p[1]-cy)<16})}
   function fail(){on=false;tr=[];msg("Wand berührt! Zurück zum Start.");cv.classList.remove("shake");void cv.offsetWidth;cv.classList.add("shake");draw()}
-  cv.onpointerdown=function(e){e.preventDefault();var p=pt(e);if(Math.hypot(p[0]-C/2,p[1]-C/2)<20){on=true;tr=[[C/2,C/2]];cv.setPointerCapture(e.pointerId);msg("");draw()}else msg("Starte beim grünen Punkt.")};
+  cv.onpointerdown=function(e){e.preventDefault();var p=pt(e);if(Math.hypot(p[0]-C/2,p[1]-C/2)<26){on=true;tr=[[C/2,C/2]];cv.setPointerCapture(e.pointerId);msg("");draw()}else msg("Starte beim grünen Punkt.")};
   cv.onpointermove=function(e){
     if(!on)return;var p=pt(e),l=tr[tr.length-1],d=Math.hypot(p[0]-l[0],p[1]-l[1]),k=Math.max(1,Math.ceil(d/2));
     for(var i=1;i<=k;i++){var q=[l[0]+(p[0]-l[0])*i/k,l[1]+(p[1]-l[1])*i/k];if(hit(q)){fail();return}}
     tr.push(p);draw();
-    if(Math.hypot(p[0]-ex,p[1]-ex)<14){on=false;win()}
+    if(Math.hypot(p[0]-ex,p[1]-ex)<18){on=false;win()}
   };
   cv.onpointerup=cv.onpointercancel=function(){if(on){on=false;tr=[];msg("Losgelassen! Noch einmal vom Start.");draw()}};
   draw();
@@ -238,10 +182,12 @@ G[3]=function(box,win,msg){
   start();
 };
 G[4]=function(box,win,msg){
-  var PZ="000670000002095008000040067859060023000003001700900000900000000080000605340280070",v=[],giv=[],els=[],sel=-1,i;
-  for(i=0;i<81;i++){v.push(+PZ[i]);giv.push(PZ[i]!=="0")}
-  box.innerHTML='<div class="sdk"></div><div class="pad"></div>';
-  var gr=box.firstChild,pd=box.lastChild;
+  var PZ="004670912602105000190000067800700003420053000010004056061037204087419030300200070",v=[],giv=[],nt=[],els=[],sel=-1,mode=false,i;
+  for(i=0;i<81;i++){v.push(+PZ[i]);giv.push(PZ[i]!=="0");nt.push({})}
+  box.innerHTML='<div class="sdk"></div><div class="pad"></div><div class="row"><button class="ghost" id="nm">✏️ Notizen: aus</button></div>';
+  var gr=box.children[0],pd=box.children[1],nm=document.getElementById("nm");
+  var cs=Math.max(28,Math.min(40,Math.floor(((box.clientWidth||300)-26)/9)));
+  gr.style.gridTemplateColumns="repeat(9,"+cs+"px)";
   function bad(){
     var b=[];for(var k=0;k<81;k++)b.push(false);
     function grp(ix){for(var x=0;x<9;x++)for(var y=x+1;y<9;y++)if(v[ix[x]]&&v[ix[x]]===v[ix[y]]){b[ix[x]]=b[ix[y]]=true}}
@@ -251,20 +197,32 @@ G[4]=function(box,win,msg){
   }
   function paint(){
     var b=bad();
-    els.forEach(function(e,k){e.textContent=v[k]||"";e.classList.toggle("err",b[k]);e.classList.toggle("sel",k===sel)});
+    els.forEach(function(e,k){
+      if(v[k])e.textContent=v[k];
+      else if(Object.keys(nt[k]).length){var h='<span class="mn">';for(var d=1;d<=9;d++)h+="<i>"+(nt[k][d]?d:"")+"</i>";e.innerHTML=h+"</span>"}
+      else e.textContent="";
+      e.classList.toggle("err",b[k]);e.classList.toggle("sel",k===sel);
+    });
     if(v.every(Boolean)&&!b.some(Boolean)){msg("");document.onkeydown=null;TM(win,500)}
   }
-  function put(n){if(sel<0||giv[sel])return;v[sel]=n;paint()}
+  function put(n){
+    if(sel<0||giv[sel])return;
+    if(mode){if(n===0){nt[sel]={};v[sel]=0}else{v[sel]=0;if(nt[sel][n])delete nt[sel][n];else nt[sel][n]=1}}
+    else{v[sel]=n;if(n)nt[sel]={}}
+    paint();
+  }
   for(i=0;i<81;i++)(function(i){
     var e=document.createElement("button"),r=Math.floor(i/9),c=i%9;
     e.className="sc"+(giv[i]?" fx":"")+(c%3===2&&c<8?" rb":"")+(r%3===2&&r<8?" bb":"");
+    e.style.width=e.style.height=cs+"px";
     e.onclick=function(){sel=i;paint()};
     gr.appendChild(e);els.push(e);
   })(i);
   for(i=1;i<=9;i++)(function(n){var e=document.createElement("button");e.className="pb";e.textContent=n;e.onclick=function(){put(n)};pd.appendChild(e)})(i);
   var x=document.createElement("button");x.className="pb ghost";x.textContent="⌫";x.onclick=function(){put(0)};pd.appendChild(x);
-  document.onkeydown=function(e){if(e.key>="1"&&e.key<="9")put(+e.key);else if(e.key==="Backspace"||e.key==="Delete"||e.key==="0")put(0);else if(sel>=0){var m={ArrowLeft:-1,ArrowRight:1,ArrowUp:-9,ArrowDown:9}[e.key];if(m&&sel+m>=0&&sel+m<81){sel+=m;paint()}}};
-  msg("Wähle ein Feld und tippe eine Zahl. In jeder Zeile, Spalte und jedem 3×3-Block kommt jede Zahl von 1 bis 9 genau einmal vor.");
+  nm.onclick=function(){mode=!mode;nm.textContent="✏️ Notizen: "+(mode?"an":"aus");nm.classList.toggle("ghost",!mode)};
+  document.onkeydown=function(e){if(e.key>="1"&&e.key<="9")put(+e.key);else if(e.key==="Backspace"||e.key==="Delete"||e.key==="0")put(0);else if(e.key==="n"||e.key==="N")nm.onclick();else if(sel>=0){var m={ArrowLeft:-1,ArrowRight:1,ArrowUp:-9,ArrowDown:9}[e.key];if(m&&sel+m>=0&&sel+m<81){sel+=m;paint()}}};
+  msg("Wähle ein Feld und tippe eine Zahl. Mit „Notizen“ kannst du mögliche Zahlen klein vormerken.");
   paint();
 };
 G[5]=function(box,win,msg){
