@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Ein Geheimnis wartet …</title>
+<title>A secret awaits …</title>
 <style>
 :root{--bg:#fbf6ee;--card:#fff;--ink:#3b3a4a;--soft:#8a8799;--acc:#e8956b;--acc2:#7fb3a3;--line:#eadfce;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d1c27;--card:#282737;--ink:#f0ecf5;--soft:#a5a1b8;--acc:#f0a37b;--acc2:#8cc4b3;--line:#3a3950;color-scheme:dark}}
@@ -84,11 +84,11 @@ button.tile{padding:0;cursor:pointer}
 <main id="app"></main>
 <script>
 var P=[
-{e:"🧩",t:"Das Labyrinth",l:"N",q:"Halte den Finger auf dem grünen Punkt und führe ihn bis ins Ziel. <b>Berührst du eine Wand, geht es von vorn los.</b> Nicht loslassen!"},
-{e:"🎵",t:"Die Lichterfolge",l:"O",q:"Merk dir die Reihenfolge der Lichter und spiel sie nach. Jede Runde wird eine Farbe länger. <b>Ein Fehler, und es beginnt neu.</b>"},
-{e:"🧸",t:"Das Baby-Memory",l:"A",q:"Finde alle acht Paare. <b>Mehr als 7 Fehlversuche, und die Karten werden neu gemischt.</b>"},
-{e:"🔢",t:"Das Zahlenrätsel",l:"L",q:"Ein richtiges <b>Sudoku</b> mit 9×9 Feldern. Doppelte Zahlen werden rot markiert."},
-{e:"💡",t:"Das Lichterrätsel",l:"E",q:"Wer ein Licht antippt, schaltet auch die Nachbarn oben, unten, links und rechts um. <b>Mach alle Lichter aus.</b>"}
+{e:"🧩",t:"The Maze",l:"N",q:"Keep your finger on the green dot and guide it to the goal. <b>If you touch a wall, you start over.</b> Don’t let go!"},
+{e:"🎵",t:"The Light Sequence",l:"O",q:"Remember the order of the lights and repeat it. Each round gets one color longer. <b>One mistake and you start over.</b>"},
+{e:"🧸",t:"Baby Memory",l:"A",q:"Find all eight pairs. <b>More than 7 misses and the cards are reshuffled.</b>"},
+{e:"🔢",t:"The Number Puzzle",l:"L",q:"A real <b>Sudoku</b> with 9×9 cells. Duplicate numbers are marked red."},
+{e:"💡",t:"The Lights Puzzle",l:"E",q:"Tap a light and its neighbors above, below, left and right switch too. <b>Turn all the lights off.</b>"}
 ];
 var timers=[];
 function TM(f,ms){var i=setTimeout(f,ms);timers.push(i);return i}
@@ -123,34 +123,34 @@ G[1]=function(box,win,msg){
     g.fillStyle=ink;W.forEach(function(w){g.fillRect(w[0],w[1],w[2],w[3])});
     g.fillStyle=acc;g.beginPath();g.arc(C/2,C/2,17,0,7);g.fill();
     g.fillStyle=ac1;g.beginPath();g.arc(ex,ex,17,0,7);g.fill();
-    g.fillStyle="#fff";g.font="bold 12px sans-serif";g.textAlign="center";g.fillText("Start",C/2,C/2+4);g.fillText("Ziel",ex,ex+4);
+    g.fillStyle="#fff";g.font="bold 12px sans-serif";g.textAlign="center";g.fillText("Start",C/2,C/2+4);g.fillText("Goal",ex,ex+4);
     if(tr.length){g.strokeStyle=ac1;g.lineWidth=3;g.lineCap="round";g.beginPath();g.moveTo(tr[0][0],tr[0][1]);tr.forEach(function(p){g.lineTo(p[0],p[1])});g.stroke();g.fillStyle=ac1;g.beginPath();g.arc(tr[tr.length-1][0],tr[tr.length-1][1],5,0,7);g.fill()}
     g.restore();
   }
   function pt(e){var r=cv.getBoundingClientRect();return[(e.clientX-r.left)*S/r.width-K/2,(e.clientY-r.top)*S/r.height-K/2]}
   function hit(p){return W.some(function(w){var cx=Math.max(w[0],Math.min(p[0],w[0]+w[2])),cy=Math.max(w[1],Math.min(p[1],w[1]+w[3]));return (p[0]-cx)*(p[0]-cx)+(p[1]-cy)*(p[1]-cy)<16})}
-  function fail(){on=false;tr=[];msg("Wand berührt! Zurück zum Start.");cv.classList.remove("shake");void cv.offsetWidth;cv.classList.add("shake");draw()}
-  cv.onpointerdown=function(e){e.preventDefault();var p=pt(e);if(Math.hypot(p[0]-C/2,p[1]-C/2)<26){on=true;tr=[[C/2,C/2]];cv.setPointerCapture(e.pointerId);msg("");draw()}else msg("Starte beim grünen Punkt.")};
+  function fail(){on=false;tr=[];msg("You touched a wall! Back to the start.");cv.classList.remove("shake");void cv.offsetWidth;cv.classList.add("shake");draw()}
+  cv.onpointerdown=function(e){e.preventDefault();var p=pt(e);if(Math.hypot(p[0]-C/2,p[1]-C/2)<26){on=true;tr=[[C/2,C/2]];cv.setPointerCapture(e.pointerId);msg("");draw()}else msg("Start at the green dot.")};
   cv.onpointermove=function(e){
     if(!on)return;var p=pt(e),l=tr[tr.length-1],d=Math.hypot(p[0]-l[0],p[1]-l[1]),k=Math.max(1,Math.ceil(d/2));
     for(var i=1;i<=k;i++){var q=[l[0]+(p[0]-l[0])*i/k,l[1]+(p[1]-l[1])*i/k];if(hit(q)){fail();return}}
     tr.push(p);draw();
     if(Math.hypot(p[0]-ex,p[1]-ex)<18){on=false;win()}
   };
-  cv.onpointerup=cv.onpointercancel=function(){if(on){on=false;tr=[];msg("Losgelassen! Noch einmal vom Start.");draw()}};
+  cv.onpointerup=cv.onpointercancel=function(){if(on){on=false;tr=[];msg("You let go! Try again from the start.");draw()}};
   draw();
 };
 G[2]=function(box,win,msg){
-  var cols=["#e8956b","#7fb3a3","#6c8fd6","#d6b34a"],names=["Orange","Grün","Blau","Gelb"],seq,round,pos,lock=true,els=[];
+  var cols=["#e8956b","#7fb3a3","#6c8fd6","#d6b34a"],names=["Orange","Green","Blue","Yellow"],seq,round,pos,lock=true,els=[];
   box.innerHTML='<div class="simon"></div>';
   var sm=box.firstChild;
   cols.forEach(function(c,i){var d=document.createElement("button");d.className="sq";d.style.background=c;d.setAttribute("aria-label",names[i]);d.onclick=function(){press(i)};sm.appendChild(d);els.push(d)});
   function flash(i,ms){els[i].classList.add("lit");TM(function(){els[i].classList.remove("lit")},ms||350)}
   function fresh(){seq=[];for(var i=0;i<7;i++)seq.push(Math.floor(Math.random()*4));round=1}
-  function show(){lock=true;msg("Schau genau hin … (Runde "+round+" von 7)");for(var i=0;i<round;i++)(function(i){TM(function(){flash(seq[i])},700+i*650)})(i);TM(function(){lock=false;pos=0;msg("Du bist dran!")},700+round*650)}
+  function show(){lock=true;msg("Watch closely … (round "+round+" of 7)");for(var i=0;i<round;i++)(function(i){TM(function(){flash(seq[i])},700+i*650)})(i);TM(function(){lock=false;pos=0;msg("Your turn!")},700+round*650)}
   function press(i){
     if(lock)return;flash(i,200);
-    if(i!==seq[pos]){lock=true;msg("Falsch! Alles von vorn mit neuer Folge.");fresh();TM(show,1400);return}
+    if(i!==seq[pos]){lock=true;msg("Wrong! Starting over with a new sequence.");fresh();TM(show,1400);return}
     pos++;
     if(pos===round){if(round===7){lock=true;TM(win,500)}else{round++;lock=true;TM(show,900)}}
   }
@@ -161,7 +161,7 @@ G[3]=function(box,win,msg){
   function start(){
     var a=em.concat(em),i;
     for(i=15;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}
-    miss=0;found=0;first=null;lock=false;msg("Fehlversuche: 0 von 7");
+    miss=0;found=0;first=null;lock=false;msg("Misses: 0 of 7");
     box.innerHTML='<div class="mem"></div>';var gr=box.firstChild;
     a.forEach(function(e){
       var b=document.createElement("button");b.className="mc";b.dataset.e=e;b.textContent="?";
@@ -170,10 +170,10 @@ G[3]=function(box,win,msg){
         b.classList.add("up");b.textContent=e;
         if(!first){first=b;return}
         if(first.dataset.e===e){found++;first.classList.add("fd");b.classList.add("fd");first=null;if(found===8)TM(win,500);return}
-        lock=true;miss++;msg("Fehlversuche: "+miss+" von 7");var f=first;first=null;
+        lock=true;miss++;msg("Misses: "+miss+" of 7");var f=first;first=null;
         TM(function(){
           f.classList.remove("up");f.textContent="?";b.classList.remove("up");b.textContent="?";lock=false;
-          if(miss>7){lock=true;msg("Zu viele Fehlversuche! Neue Mischung.");TM(start,1200)}
+          if(miss>7){lock=true;msg("Too many misses! Reshuffling.");TM(start,1200)}
         },800);
       };
       gr.appendChild(b);
@@ -184,7 +184,7 @@ G[3]=function(box,win,msg){
 G[4]=function(box,win,msg){
   var PZ="004670912602105000190000067800700003420053000010004056061037204087419030300200070",v=[],giv=[],nt=[],els=[],sel=-1,mode=false,i;
   for(i=0;i<81;i++){v.push(+PZ[i]);giv.push(PZ[i]!=="0");nt.push({})}
-  box.innerHTML='<div class="sdk"></div><div class="pad"></div><div class="row"><button class="ghost" id="nm">✏️ Notizen: aus</button></div>';
+  box.innerHTML='<div class="sdk"></div><div class="pad"></div><div class="row"><button class="ghost" id="nm">✏️ Notes: off</button></div>';
   var gr=box.children[0],pd=box.children[1],nm=document.getElementById("nm");
   var cs=Math.max(28,Math.min(40,Math.floor(((box.clientWidth||300)-26)/9)));
   gr.style.gridTemplateColumns="repeat(9,"+cs+"px)";
@@ -220,9 +220,9 @@ G[4]=function(box,win,msg){
   })(i);
   for(i=1;i<=9;i++)(function(n){var e=document.createElement("button");e.className="pb";e.textContent=n;e.onclick=function(){put(n)};pd.appendChild(e)})(i);
   var x=document.createElement("button");x.className="pb ghost";x.textContent="⌫";x.onclick=function(){put(0)};pd.appendChild(x);
-  nm.onclick=function(){mode=!mode;nm.textContent="✏️ Notizen: "+(mode?"an":"aus");nm.classList.toggle("ghost",!mode)};
+  nm.onclick=function(){mode=!mode;nm.textContent="✏️ Notes: "+(mode?"on":"off");nm.classList.toggle("ghost",!mode)};
   document.onkeydown=function(e){if(e.key>="1"&&e.key<="9")put(+e.key);else if(e.key==="Backspace"||e.key==="Delete"||e.key==="0")put(0);else if(e.key==="n"||e.key==="N")nm.onclick();else if(sel>=0){var m={ArrowLeft:-1,ArrowRight:1,ArrowUp:-9,ArrowDown:9}[e.key];if(m&&sel+m>=0&&sel+m<81){sel+=m;paint()}}};
-  msg("Wähle ein Feld und tippe eine Zahl. Mit „Notizen“ kannst du mögliche Zahlen klein vormerken.");
+  msg("Select a cell and tap a number. Use “Notes” to jot down possible numbers in small print.");
   paint();
 };
 G[5]=function(box,win,msg){
@@ -244,20 +244,20 @@ function solvedList(){var s=load();return P.map(function(_,i){return !!s["p"+(i+
 function nSolved(){return solvedList().filter(Boolean).length}
 function slots(){var s=solvedList(),h='<div class="slots">';for(var i=0;i<5;i++){h+='<div class="slot'+(s[i]?' on':'')+'">'+(s[i]?P[i].l:"?")+'</div>'}return h+'</div>'}
 function home(){
-  var s=solvedList(),all=nSolved()===5,h='<h1>Ein Geheimnis wartet auf euch …</h1><p class="sub">Wir haben einen Namen ausgesucht. Besteht fünf knifflige Prüfungen, sammelt die Buchstaben und findet heraus, wie unser kleiner Mann heißt.</p>'+slots()+'<div class="grid">';
+  var s=solvedList(),all=nSolved()===5,h='<h1>A secret awaits you …</h1><p class="sub">We have chosen a name. Pass five tricky challenges, collect the letters and find out what our little man is called.</p>'+slots()+'<div class="grid">';
   P.forEach(function(p,i){
     var locked=(i===4&&nSolved()<4&&!s[4]);
-    h+='<a class="door'+(s[i]?' done':'')+(locked?' lock':'')+'" href="#p'+(i+1)+'"><span class="e">'+(s[i]?'✅':locked?'🔒':p.e)+'</span><b>Tür '+(i+1)+'</b><small>'+(s[i]?'Buchstabe '+p.l:locked?'erst nach Tür 1–4':'noch offen')+'</small></a>';
+    h+='<a class="door'+(s[i]?' done':'')+(locked?' lock':'')+'" href="#p'+(i+1)+'"><span class="e">'+(s[i]?'✅':locked?'🔒':p.e)+'</span><b>Door '+(i+1)+'</b><small>'+(s[i]?'Letter '+p.l:locked?'after doors 1–4':'still open')+'</small></a>';
   });
-  h+='<a class="door wide'+(all?' done':' lock')+'" href="#wort"><span class="e">'+(all?'🎁':'🔒')+'</span><b>Das Geheimnis</b><small>'+(all?'Jetzt das Wort zusammensetzen!':'öffnet sich, wenn alle fünf Buchstaben da sind')+'</small></a></div>';
-  h+='<div class="row"><button class="ghost" id="rs">Fortschritt zurücksetzen</button></div>';app.innerHTML=h;document.getElementById("rs").onclick=function(){save({});home()};
+  h+='<a class="door wide'+(all?' done':' lock')+'" href="#wort"><span class="e">'+(all?'🎁':'🔒')+'</span><b>The Secret</b><small>'+(all?'Now put the word together!':'opens once all five letters are found')+'</small></a></div>';
+  h+='<div class="row"><button class="ghost" id="rs">Reset progress</button></div>';app.innerHTML=h;document.getElementById("rs").onclick=function(){save({});home()};
 }
 function puzzle(n,force){
   var p=P[n-1],s=load();
   if(n===5&&nSolved()<4&&!s.p5){location.hash="";return}
-  var h='<a class="back" href="#">← zurück zu den Türen</a><h2>'+p.t+'</h2>';
+  var h='<a class="back" href="#">← back to the doors</a><h2>'+p.t+'</h2>';
   if(s["p"+n]&&!force){
-    h+='<div class="card reveal"><p>Geschafft! Dein Buchstabe:</p><div class="letter">'+p.l+'</div><div class="row"><a class="btn" href="#">Weiter</a><button class="ghost" id="rp">Nochmal spielen</button></div></div>';
+    h+='<div class="card reveal"><p>Done! Your letter:</p><div class="letter">'+p.l+'</div><div class="row"><a class="btn" href="#">Continue</a><button class="ghost" id="rp">Play again</button></div></div>';
     app.innerHTML=h;document.getElementById("rp").onclick=function(){puzzle(n,true)};return;
   }
   h+='<div class="card"><p class="q">'+p.q+'</p><div id="game"></div><div class="msg" id="msg"></div></div>';
@@ -277,11 +277,11 @@ function wort(){
   if(nSolved()<5){location.hash="";return}
   var s=load();
   if(s.done){
-    app.innerHTML='<div class="reveal"><p class="sub">Unser kleiner Mann heißt</p><div class="name">Leano</div><p class="sub">Wir freuen uns riesig auf ihn. 💙</p><div class="row"><a class="btn ghost" href="#">zu den Türen</a></div></div>';
+    app.innerHTML='<div class="reveal"><p class="sub">Our little man is called</p><div class="name">Leano</div><p class="sub">We are so excited about him. 💙</p><div class="row"><a class="btn ghost" href="#">to the doors</a></div></div>';
     return;
   }
   var pool=["N","O","A","L","E"].map(function(c,i){return{c:c,i:i,u:false}}),ans=[];
-  app.innerHTML='<a class="back" href="#">← zurück</a><h2>Das letzte Rätsel</h2><p class="sub">Alle fünf Buchstaben sind da, aber sie sind durcheinander. Tippe sie in der richtigen Reihenfolge an, damit der Name entsteht.</p><div class="tiles" id="ans"></div><div class="tiles" id="pool"></div><div class="msg" id="msg"></div>';
+  app.innerHTML='<a class="back" href="#">← back</a><h2>The final puzzle</h2><p class="sub">All five letters are here, but they are mixed up. Tap them in the right order to form the name.</p><div class="tiles" id="ans"></div><div class="tiles" id="pool"></div><div class="msg" id="msg"></div>';
   function paint(){
     var a=document.getElementById("ans"),p=document.getElementById("pool");a.innerHTML="";p.innerHTML="";
     for(var k=0;k<5;k++){var d=document.createElement("button");d.className="tile"+(ans[k]?"":" empty");d.textContent=ans[k]?ans[k].c:"";if(ans[k])(function(k){d.onclick=function(){ans[k].u=false;ans.splice(k,1);paint()}})(k);a.appendChild(d)}
@@ -290,7 +290,7 @@ function wort(){
   function chk(){
     var w=ans.map(function(t){return t.c}).join("");
     if(w==="LEANO"){var st=load();st.done=true;save(st);wort();confetti()}
-    else{document.getElementById("msg").textContent="Das ist es noch nicht. Versuch es noch einmal!";var a=document.getElementById("ans");a.classList.add("shake");TM(function(){pool.forEach(function(t){t.u=false});ans=[];paint()},700)}
+    else{document.getElementById("msg").textContent="Not quite. Try again!";var a=document.getElementById("ans");a.classList.add("shake");TM(function(){pool.forEach(function(t){t.u=false});ans=[];paint()},700)}
   }
   paint();
 }
